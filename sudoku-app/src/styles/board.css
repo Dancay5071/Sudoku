@@ -23,7 +23,7 @@
   display: flex;
   justify-content: center;
   min-width: min-content;
-  padding: 6px;
+  padding: 22px 8px 8px;
 }
 
 .sudoku-board {
@@ -233,6 +233,7 @@
 
 .sudoku-cell:not(.given) .cell-value {
   color: var(--text-user);
+  transform: rotate(-1.5deg);
 }
 
 .sudoku-cell.error .cell-value {

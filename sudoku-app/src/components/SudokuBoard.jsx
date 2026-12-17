@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Play } from 'lucide-react';
 import Cell from './Cell';
 import { getBoxVariant } from '../lib/gameUtils';
+import { Paperclip } from './PaperDecorations';
 import '../styles/board.css';
 
 const SudokuBoard = React.memo(function SudokuBoard({
@@ -27,6 +28,7 @@ const SudokuBoard = React.memo(function SudokuBoard({
     <div className="board-scroll-wrapper" role="grid" aria-label={`Tablero Sudoku ${size}×${size}`}>
       <div className="board-center">
         <div className={`sudoku-board size-${size}`}>
+          <Paperclip className="paperclip--board" />
           <svg
             className="board-sketch-overlay"
             viewBox={`0 0 ${viewSize} ${viewSize}`}

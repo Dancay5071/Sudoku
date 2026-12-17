@@ -9,6 +9,7 @@ import Numpad from './components/Numpad';
 import useGameState from './hooks/useGameState';
 import useHint from './hooks/useHint';
 import { SudokuGridIcon, HexaGridIcon } from './components/icons';
+import { Paperclip } from './components/PaperDecorations';
 
 const VictoryModal = lazy(() => import('./components/VictoryModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
@@ -50,6 +51,7 @@ function SetupScreen({ boardSize, setBoardSize, difficulty, setDifficulty, onPla
       style={{ width: '100%' }}
     >
       <div className="setup-card">
+        <Paperclip className="paperclip--card" />
         <div className="setup-section">
           <span className="setup-label">Modo de juego</span>
           <div className="mode-cards">
