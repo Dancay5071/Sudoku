@@ -76,6 +76,10 @@ function saveLocalScore(entry) {
 }
 
 export async function fetchTopScores(boardSize, difficulty) {
+  if (!supabase) {
+    return getLocalScores(boardSize, difficulty);
+  }
+
   try {
     let query = supabase
       .from('high_scores')
@@ -116,6 +120,10 @@ export async function submitScore(entry) {
   if (!valid) {
     console.warn('[leaderboard] submitScore blocked — invalid entry:', reason, sanitized);
     return false;
+  }
+
+  if (!supabase) {
+    return saveLocalScore(sanitized);
   }
 
   try {
