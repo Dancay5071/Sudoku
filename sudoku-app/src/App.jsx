@@ -219,7 +219,6 @@ function GameScreen({
 
 export default function App() {
 
-  const [isVictoryModalOpen, setIsVictoryModalOpen] = useState(false);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   const [isInstructionsOpen, setIsInstructionsOpen] = useState(false);
   const [isSupportOpen, setIsSupportOpen] = useState(false);

@@ -236,7 +236,7 @@ export default function useGameState() {
       pendingErrorRef.current = false;
       setErrorCount(prev => prev + 1);
     }
-  });
+  }, [grid]);
 
   useEffect(() => {
     if (!isPlaying) return;

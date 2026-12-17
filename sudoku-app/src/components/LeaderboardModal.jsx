@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, XCircle, Clock } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { fetchTopScores } from '../lib/leaderboard';
 import { formatTime } from '../lib/gameUtils';
 

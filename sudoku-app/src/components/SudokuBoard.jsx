@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import { Play } from 'lucide-react';
 import Cell from './Cell';
 import { getBoxVariant } from '../lib/gameUtils';

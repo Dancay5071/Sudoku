@@ -32,7 +32,6 @@ export default function HintButton({
   isOnCooldown,
   cooldownRemaining,
   elapsedFraction = 0,
-  totalCooldown,
   justReady,
   disabled = false,
 }) {

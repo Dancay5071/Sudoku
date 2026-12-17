@@ -13,11 +13,10 @@ const VALID_DIFFICULTIES = new Set(['Fácil', 'Medio', 'Difícil']);
 const VALID_BOARD_SIZES = new Set([9, 16]);
 
 function sanitizeName(raw) {
-  return raw
-    .trim()
-    .slice(0, 20)
-    .replace(/<[^>]*>/g, '')
-    .replace(/[\u0000-\u001F]/g, '')
+  const withoutTags = raw.trim().slice(0, 20).replace(/<[^>]*>/g, '');
+  return Array.from(withoutTags)
+    .filter(ch => ch.charCodeAt(0) > 31)
+    .join('')
     .trim();
 }
 

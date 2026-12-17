@@ -50,12 +50,6 @@ export function getPeers(index, size) {
 }
 
 
-function isGroupComplete(indices, grid) {
-  return indices.every(
-    idx => grid[idx].value !== null && grid[idx].value === grid[idx].solution
-  );
-}
-
 export function computeCompletedCells(grid, size) {
   const k = size === 9 ? 3 : 4;
   const completed = new Set();

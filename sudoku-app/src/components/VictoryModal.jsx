@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, XCircle, Clock, Star, Send, RotateCcw, Home, Heart } from 'lucide-react';
+import { Trophy, XCircle, Clock, Star, Send, RotateCcw, Home } from 'lucide-react';
 import { formatTime } from '../lib/gameUtils';
 import { calculateScore, fetchTopScores, submitScore, MAX_SCORES } from '../lib/leaderboard';
 
