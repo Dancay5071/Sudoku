@@ -31,9 +31,28 @@ function HeartIcon({ index, errorCount }) {
     >
       <Heart
         size={22}
+        className="heart-svg"
         fill={!isLost ? 'var(--primary)' : 'none'}
         color={!isLost ? 'var(--primary)' : 'var(--border-medium)'}
       />
+      {isLost && (
+        <svg className="heart-strike" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M5 6 C9 10, 14 14, 19 18"
+            stroke="#c23b3b"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            className="heart-strike-line"
+          />
+          <path
+            d="M19 5 C15 10, 10 14, 5 19"
+            stroke="#c23b3b"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            className="heart-strike-line heart-strike-line--second"
+          />
+        </svg>
+      )}
     </span>
   );
 }

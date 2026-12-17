@@ -253,8 +253,10 @@
 }
 
 .heart-icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   transition: transform 0.2s ease;
 }
 
@@ -267,8 +269,32 @@
   animation: heart-pulse 0.3s var(--ease-spring);
 }
 
-.heart-broken {
+.heart-broken .heart-svg {
   filter: saturate(0) opacity(0.35);
+}
+
+.heart-strike {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+}
+
+.heart-strike-line {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: heart-strike-draw 0.22s var(--ease-out) forwards;
+}
+
+.heart-strike-line--second {
+  animation-delay: 0.1s;
+}
+
+@keyframes heart-strike-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .toolbar-btn {
