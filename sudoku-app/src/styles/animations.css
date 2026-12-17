@@ -11,9 +11,9 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.85rem 2.75rem;
-  background: linear-gradient(135deg, var(--primary), #d98a60);
-  border: none;
-  border-radius: var(--radius-full);
+  background: var(--primary);
+  border: 2px solid var(--border-thick);
+  border-radius: var(--radius-sketch);
   font-size: 1.05rem;
   font-weight: 700;
   font-family: var(--font-display);
@@ -93,8 +93,8 @@
   flex-direction: column;
   gap: 1rem;
   background: var(--bg-card);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sketch);
+  border: 1.5px solid var(--border-medium);
   box-shadow: var(--shadow-sm);
   padding: 1rem;
   width: 110px;

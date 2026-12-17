@@ -12,8 +12,6 @@ import SupportModal from './components/SupportModal';
 import Numpad from './components/Numpad';
 import useGameState from './hooks/useGameState';
 import useHint from './hooks/useHint';
-import useTheme from './hooks/useTheme';
-import ThemeToggle from './components/ThemeToggle';
 import { SudokuGridIcon, HexaGridIcon } from './components/icons';
 
 import './styles/variables.css';
@@ -225,7 +223,6 @@ export default function App() {
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   const [isInstructionsOpen, setIsInstructionsOpen] = useState(false);
   const [isSupportOpen, setIsSupportOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const {
     boardSize, setBoardSize,
     difficulty, setDifficulty,
@@ -275,6 +272,29 @@ export default function App() {
 
   return (
     <div className="app-container">
+      {/* SVG filters for subtle animated hand-drawn line wobble */}
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        style={{ position: 'absolute', pointerEvents: 'none', overflow: 'hidden' }}
+      >
+        <defs>
+          <filter id="sketch-wobble-1" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="sketch-wobble-2" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="sketch-wobble-3" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="13" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
+
       <header className="app-header">
         <div className="header-actions-left" style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', justifySelf: 'flex-start' }}>
           <InstructionsAction onClick={() => setIsInstructionsOpen(true)} isPlaying={isPlaying} />
@@ -290,7 +310,6 @@ export default function App() {
         </div>
 
         <div className="header-actions-right" style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', justifySelf: 'flex-end' }}>
-          <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
           <CafecitoAction onClick={() => setIsSupportOpen(true)} isPlaying={isPlaying} />
         </div>
       </header>

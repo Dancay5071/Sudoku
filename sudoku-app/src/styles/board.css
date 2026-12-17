@@ -23,28 +23,90 @@
   display: flex;
   justify-content: center;
   min-width: min-content;
+  padding: 6px;
 }
 
 .sudoku-board {
   display: inline-grid;
-  background-color: var(--border-thick);
-  border: 2.5px solid var(--border-thick);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  background-color: var(--bg-card);
+  border: none;
+  border-radius: 0;
+  overflow: visible;
   flex-shrink: 0;
   position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+.board-sketch-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+  filter: url(#sketch-wobble-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board-sketch-overlay {
+    animation: sketch-wobble 0.9s steps(1) infinite;
+  }
+
+  .sketch-line {
+    stroke-dasharray: var(--line-len, 900);
+    stroke-dashoffset: var(--line-len, 900);
+    animation: sketch-draw 0.55s var(--ease-out) var(--draw-delay, 0ms) forwards;
+  }
+}
+
+@keyframes sketch-wobble {
+  0% {
+    filter: url(#sketch-wobble-1);
+  }
+  33% {
+    filter: url(#sketch-wobble-2);
+  }
+  66% {
+    filter: url(#sketch-wobble-3);
+  }
+  100% {
+    filter: url(#sketch-wobble-1);
+  }
+}
+
+@keyframes sketch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sketch-line {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sketch-line--thin {
+  stroke: var(--border-thin);
+  stroke-width: 1.25px;
+}
+
+.sketch-line--heavy {
+  stroke: var(--border-thick);
+  stroke-width: 2.6px;
 }
 
 .sudoku-board.size-9 {
   grid-template-columns: repeat(9, var(--cell-size-9, 52px));
   grid-template-rows: repeat(9, var(--cell-size-9, 52px));
-  gap: 1px;
+  gap: 0;
 }
 
 .sudoku-board.size-16 {
   grid-template-columns: repeat(16, var(--cell-size-16, 34px));
   grid-template-rows: repeat(16, var(--cell-size-16, 34px));
-  gap: 1px;
+  gap: 0;
 }
 
 @media (max-width: 600px) {
@@ -80,8 +142,8 @@
     background-color 0.18s ease,
     color 0.18s ease,
     transform 0.08s ease;
-  border-right: 1px solid var(--border-thin);
-  border-bottom: 1px solid var(--border-thin);
+  border-right: none;
+  border-bottom: none;
 }
 
 .sudoku-cell:hover {
@@ -260,32 +322,7 @@
   animation: hint-value-appear 1.1s var(--ease-spring) forwards;
 }
 
-.sudoku-board.size-9 .sudoku-cell:nth-child(3n) {
-  border-right: var(--border-heavy);
-}
-
-.sudoku-board.size-9 .sudoku-cell:nth-child(9n) {
-  border-right: none;
-}
-
-.sudoku-board.size-9 .sudoku-cell:nth-child(n+19):nth-child(-n+27),
-.sudoku-board.size-9 .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
-  border-bottom: var(--border-heavy);
-}
-
-.sudoku-board.size-16 .sudoku-cell:nth-child(4n) {
-  border-right: var(--border-heavy);
-}
-
-.sudoku-board.size-16 .sudoku-cell:nth-child(16n) {
-  border-right: none;
-}
-
-.sudoku-board.size-16 .sudoku-cell:nth-child(n+49):nth-child(-n+64),
-.sudoku-board.size-16 .sudoku-cell:nth-child(n+113):nth-child(-n+128),
-.sudoku-board.size-16 .sudoku-cell:nth-child(n+177):nth-child(-n+192) {
-  border-bottom: var(--border-heavy);
-}
+/* Box borders are rendered by .board-sketch-overlay */
 
 
 .cell-notes {
@@ -355,8 +392,8 @@
   justify-content: center;
   align-items: center;
   background: var(--bg-card);
-  border: 1.5px solid var(--border-thin);
-  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-sketch);
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -385,8 +422,8 @@
   width: 100%;
   padding: 0.6rem 1.5rem;
   background: var(--bg-card);
-  border: 1.5px solid var(--border-thin);
-  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-sketch);
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--text-secondary);

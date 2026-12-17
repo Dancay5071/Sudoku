@@ -15,10 +15,50 @@ const SudokuBoard = React.memo(function SudokuBoard({
   isPaused = false,
   onTogglePause,
 }) {
+  const boxSize = Math.sqrt(size);
+  const cellUnit = 100;
+  const viewSize = size * cellUnit;
+  const lines = Array.from({ length: size + 1 }, (_, i) => i);
+
   return (
     <div className="board-scroll-wrapper" role="grid" aria-label={`Tablero Sudoku ${size}×${size}`}>
       <div className="board-center">
         <div className={`sudoku-board size-${size}`}>
+          <svg
+            className="board-sketch-overlay"
+            viewBox={`0 0 ${viewSize} ${viewSize}`}
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {lines.map((i) => {
+              const pos = i * cellUnit;
+              const isEdge = i === 0 || i === size;
+              const isHeavy = isEdge || i % boxSize === 0;
+              const strokeClass = isHeavy ? 'sketch-line sketch-line--heavy' : 'sketch-line sketch-line--thin';
+              const delay = `${Math.min(i * 18, 260)}ms`;
+
+              return (
+                <React.Fragment key={i}>
+                  <line
+                    x1={0}
+                    y1={pos}
+                    x2={viewSize}
+                    y2={pos}
+                    className={strokeClass}
+                    style={{ '--draw-delay': delay, '--line-len': viewSize }}
+                  />
+                  <line
+                    x1={pos}
+                    y1={0}
+                    x2={pos}
+                    y2={viewSize}
+                    className={strokeClass}
+                    style={{ '--draw-delay': delay, '--line-len': viewSize }}
+                  />
+                </React.Fragment>
+              );
+            })}
+          </svg>
           {isPaused ? (
             <div style={{
               position: 'absolute',

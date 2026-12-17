@@ -70,8 +70,8 @@
 .setup-card {
   width: 100%;
   background: var(--bg-card);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-xl);
+  border: 2px solid var(--border-thick);
+  border-radius: var(--radius-sketch);
   padding: 2rem;
   box-shadow: var(--shadow-md);
   display: flex;
