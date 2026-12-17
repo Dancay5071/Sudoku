@@ -57,6 +57,118 @@
   }
 }
 
+.drawing-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.drawing-canvas--active {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.header-action--draw {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-xs);
+}
+
+.header-action--draw:hover {
+  background: var(--bg-card);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.header-action--draw-active {
+  background: var(--cell-selected);
+  color: var(--text-primary);
+  border-color: var(--border-thick);
+}
+
+.drawing-toolbar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.75rem;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid var(--border-thick);
+  border-radius: var(--radius-sketch);
+  box-shadow: var(--shadow-md);
+}
+
+.drawing-colors {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.drawing-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.drawing-swatch:hover {
+  transform: scale(1.12);
+}
+
+.drawing-swatch--active {
+  border-color: var(--border-thick);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px #fff inset;
+}
+
+.drawing-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-thin);
+}
+
+.drawing-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sketch);
+  border: 1.5px solid var(--border-medium);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.drawing-tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.drawing-done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-sketch);
+  border: 1.5px solid var(--border-thick);
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .app-header {
   position: relative;
   z-index: 40;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { CafecitoIcon, LeaderboardIcon, InfoIcon } from './icons';
+import { Brush } from 'lucide-react';
 import { motion } from 'framer-motion';
 import '../styles/animations.css';
 
@@ -36,6 +37,26 @@ export function CafecitoAction({ onClick, isPlaying = false }) {
     >
       <CafecitoIcon size={14} aria-hidden="true" />
       <span className="header-action__label">Cafecito</span>
+    </motion.button>
+  );
+}
+
+export function DrawAction({ onClick, isActive = false }) {
+  return (
+    <motion.button
+      onClick={onClick}
+      className={`header-action header-action--draw ${isActive ? 'header-action--draw-active' : ''}`}
+      title={isActive ? 'Salir del modo dibujo' : 'Dibujar sobre la hoja'}
+      aria-label={isActive ? 'Salir del modo dibujo' : 'Dibujar sobre la hoja'}
+      aria-pressed={isActive}
+      whileHover={{ scale: 1.04 }}
+      whileTap={{ scale: 0.96 }}
+      initial={{ opacity: 0, x: 12 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.35, delay: 0.25 }}
+    >
+      <Brush size={14} aria-hidden="true" />
+      <span className="header-action__label">Dibujar</span>
     </motion.button>
   );
 }

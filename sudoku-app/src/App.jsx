@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SudokuBoard from './components/SudokuBoard';
 import { SidebarLeft, SidebarRight } from './components/Sidebars';
 import PlayButton from './components/PlayButton';
-import { CafecitoAction, LeaderboardAction, InstructionsAction } from './components/TopMenu';
+import { CafecitoAction, LeaderboardAction, InstructionsAction, DrawAction } from './components/TopMenu';
+import DrawingCanvas from './components/DrawingCanvas';
 import Numpad from './components/Numpad';
 import useGameState from './hooks/useGameState';
 import useHint from './hooks/useHint';
@@ -227,6 +228,7 @@ export default function App() {
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   const [isInstructionsOpen, setIsInstructionsOpen] = useState(false);
   const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const [isDrawMode, setIsDrawMode] = useState(false);
   const {
     boardSize, setBoardSize,
     difficulty, setDifficulty,
@@ -277,6 +279,7 @@ export default function App() {
   return (
     <div className="app-container">
       <NotebookDoodles />
+      <DrawingCanvas isDrawMode={isDrawMode} onExitDrawMode={() => setIsDrawMode(false)} />
       {/* SVG filters for subtle animated hand-drawn line wobble */}
       <svg
         width="0"
@@ -315,6 +318,7 @@ export default function App() {
         </div>
 
         <div className="header-actions-right" style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', justifySelf: 'flex-end' }}>
+          <DrawAction onClick={() => setIsDrawMode(v => !v)} isActive={isDrawMode} />
           <CafecitoAction onClick={() => setIsSupportOpen(true)} isPlaying={isPlaying} />
         </div>
       </header>
