@@ -94,6 +94,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@media (min-width: 900px) {
+  body {
+    background-image:
+      linear-gradient(to right, transparent 68px, rgba(217, 95, 118, 0.22) 68px, rgba(217, 95, 118, 0.22) 70px, transparent 70px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='paper-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper-grain)' opacity='0.025'/%3E%3C/svg%3E"),
+      linear-gradient(to right, rgba(43, 108, 176, 0.085) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43, 108, 176, 0.085) 1px, transparent 1px);
+    background-size: 100% 100%, 220px 220px, 24px 24px, 24px 24px;
+  }
+}
+
 h1,
 h2,
 h3,

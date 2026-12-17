@@ -84,6 +84,21 @@
   gap: 1.15rem;
 }
 
+/* Subtle folded corner (dog-ear) on bottom-right of setup sheet */
+.setup-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, rgba(232, 226, 212, 0.9) 48%, transparent 50%);
+  border-top: 1.5px solid var(--border-medium);
+  border-left: 1.5px solid var(--border-medium);
+  border-top-left-radius: 4px;
+  pointer-events: none;
+}
+
 .paperclip-svg {
   position: absolute;
   width: 28px;

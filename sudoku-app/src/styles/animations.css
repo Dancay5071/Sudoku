@@ -541,10 +541,34 @@
   align-items: center;
   gap: 0.75rem;
   box-shadow: var(--shadow-xl);
-  border: 1px solid var(--border-medium);
+  border: 2px solid var(--border-thick);
+  border-radius: var(--radius-sketch);
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.modal-card::before,
+.modal-card::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  width: 52px;
+  height: 15px;
+  background: rgba(232, 218, 175, 0.72);
+  border: 1px solid rgba(160, 140, 90, 0.28);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.modal-card::before {
+  left: 18px;
+  transform: rotate(-24deg);
+}
+
+.modal-card::after {
+  right: 18px;
+  transform: rotate(24deg);
 }
 
 .modal-icon {
