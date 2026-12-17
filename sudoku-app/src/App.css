@@ -1,4 +1,5 @@
 .app-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8,6 +9,52 @@
   margin: 0 auto;
   padding: 0 1rem;
   box-sizing: border-box;
+}
+
+.notebook-doodles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.doodle {
+  position: absolute;
+  width: 112px;
+  height: auto;
+  opacity: 0.65;
+  filter: url(#sketch-wobble-1);
+}
+
+.doodle--tl {
+  top: 88px;
+  left: 24px;
+  transform: rotate(-8deg);
+}
+
+.doodle--tr {
+  top: 96px;
+  right: 28px;
+  transform: rotate(10deg);
+}
+
+.doodle--bl {
+  bottom: 48px;
+  left: 28px;
+  transform: rotate(6deg);
+}
+
+.doodle--br {
+  bottom: 52px;
+  right: 24px;
+  transform: rotate(-9deg);
+}
+
+@media (max-width: 960px) {
+  .notebook-doodles {
+    display: none;
+  }
 }
 
 .app-header {

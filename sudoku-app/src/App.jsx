@@ -9,7 +9,7 @@ import Numpad from './components/Numpad';
 import useGameState from './hooks/useGameState';
 import useHint from './hooks/useHint';
 import { SudokuGridIcon, HexaGridIcon } from './components/icons';
-import { Paperclip } from './components/PaperDecorations';
+import { Paperclip, NotebookDoodles } from './components/PaperDecorations';
 
 const VictoryModal = lazy(() => import('./components/VictoryModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
@@ -276,6 +276,7 @@ export default function App() {
 
   return (
     <div className="app-container">
+      <NotebookDoodles />
       {/* SVG filters for subtle animated hand-drawn line wobble */}
       <svg
         width="0"
