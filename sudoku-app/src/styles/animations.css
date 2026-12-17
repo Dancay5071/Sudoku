@@ -709,6 +709,25 @@
   padding: 2rem 1.75rem 1.75rem;
 }
 
+.victory-stamp {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  padding: 0.2rem 0.65rem;
+  border: 2.5px double #36593d;
+  border-radius: 6px 3px 5px 4px / 4px 5px 3px 6px;
+  color: #36593d;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px rgba(54, 89, 61, 0.2);
+}
+
 .victory-leaderboard {
   width: 100%;
   display: flex;

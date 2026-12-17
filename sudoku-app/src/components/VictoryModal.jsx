@@ -168,6 +168,17 @@ export default function VictoryModal({
             exit={{ scale: 0.92, y: 16, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 280, damping: 22, delay: 0.1 }}
           >
+            {!isGameOver && (
+              <motion.div
+                className="victory-stamp"
+                aria-hidden="true"
+                initial={{ scale: 2.1, opacity: 0, rotate: -18 }}
+                animate={{ scale: 1, opacity: 0.88, rotate: -10 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 18, delay: 0.35 }}
+              >
+                ¡RESUELTO!
+              </motion.div>
+            )}
             <motion.div
               className={`modal-icon ${isGameOver ? 'modal-icon--gameover' : ''}`}
               initial={{ scale: 0 }}
