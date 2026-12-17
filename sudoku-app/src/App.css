@@ -69,28 +69,32 @@
 
 .setup-card {
   width: 100%;
+  max-width: 500px;
+  margin: 0.25rem auto 0;
   background: var(--bg-card);
   border: 2px solid var(--border-thick);
   border-radius: var(--radius-sketch);
-  padding: 2rem;
+  padding: 1.5rem 1.75rem;
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.35rem;
 }
 
 .setup-section {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .setup-label {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
+  text-align: center;
 }
 
 .mode-cards {
