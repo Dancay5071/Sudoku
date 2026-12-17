@@ -181,7 +181,13 @@
 }
 
 .sudoku-cell.completed {
-  background-color: var(--cell-completed);
+  background: linear-gradient(
+    102deg,
+    rgba(134, 194, 149, 0.12) 0%,
+    rgba(134, 194, 149, 0.34) 15%,
+    rgba(134, 194, 149, 0.28) 85%,
+    rgba(134, 194, 149, 0.1) 100%
+  );
   transition:
     background-color 0.45s var(--ease-out),
     color 0.45s var(--ease-out);
@@ -194,8 +200,28 @@
   animation: none !important;
 }
 
+.sudoku-cell.error::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  pointer-events: none;
+  background: linear-gradient(
+    -45deg,
+    transparent 46%,
+    rgba(194, 59, 59, 0.42) 48%,
+    rgba(194, 59, 59, 0.42) 52%,
+    transparent 54%
+  );
+}
+
 .sudoku-cell.selected {
-  background-color: var(--cell-selected) !important;
+  background: linear-gradient(
+    104deg,
+    rgba(250, 224, 120, 0.18) 0%,
+    rgba(250, 224, 120, 0.56) 14%,
+    rgba(250, 224, 120, 0.46) 86%,
+    rgba(250, 224, 120, 0.18) 100%
+  ) !important;
   z-index: 1;
   transition: background-color 0.08s ease !important;
   animation: none !important;

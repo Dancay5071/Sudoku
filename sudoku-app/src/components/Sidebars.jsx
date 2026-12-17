@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { PencilLine, ArrowLeft, Heart, Star, Pause, Play } from 'lucide-react';
+import { Pencil, PenTool, ArrowLeft, Heart, Star, Pause, Play } from 'lucide-react';
 import { formatTime } from '../lib/gameUtils';
 import HintButton from './HintButton';
 import { calculateScore } from '../lib/leaderboard';
@@ -140,8 +140,8 @@ export function SidebarRight({
           title="Modo notas (N)"
           aria-pressed={isNotesMode}
         >
-          <PencilLine size={20} />
-          <span className="btn-label">Notas</span>
+          {isNotesMode ? <Pencil size={20} /> : <PenTool size={20} />}
+          <span className="btn-label">{isNotesMode ? 'Lápiz' : 'Notas'}</span>
         </motion.button>
 
         <HintButton

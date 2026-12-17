@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Delete, Edit3 } from 'lucide-react';
+import { Eraser, Pencil, PenTool } from 'lucide-react';
 import '../styles/numpad.css';
 
 export default function Numpad({ boardSize, onInput, onErase, isNotesMode, onToggleNotes, disabled }) {
@@ -33,18 +33,18 @@ export default function Numpad({ boardSize, onInput, onErase, isNotesMode, onTog
           title="Modo Notas"
           disabled={disabled}
         >
-          <Edit3 size={20} />
+          {isNotesMode ? <Pencil size={20} /> : <PenTool size={20} />}
         </motion.button>
 
         <motion.button
-          className="numpad-btn numpad-btn-action"
+          className="numpad-btn numpad-btn-action numpad-btn-eraser"
           onClick={() => !disabled && onErase()}
           whileTap={!disabled ? { scale: 0.9 } : {}}
           aria-label="Borrar"
           title="Borrar"
           disabled={disabled}
         >
-          <Delete size={20} />
+          <Eraser size={20} />
         </motion.button>
       </div>
     </div>
