@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Play } from 'lucide-react';
 import Cell from './Cell';
 import { getBoxVariant } from '../lib/gameUtils';
@@ -18,7 +18,10 @@ const SudokuBoard = React.memo(function SudokuBoard({
   const boxSize = Math.sqrt(size);
   const cellUnit = 100;
   const viewSize = size * cellUnit;
-  const lines = Array.from({ length: size + 1 }, (_, i) => i);
+  const lines = useMemo(
+    () => Array.from({ length: size + 1 }, (_, i) => i),
+    [size]
+  );
 
   return (
     <div className="board-scroll-wrapper" role="grid" aria-label={`Tablero Sudoku ${size}×${size}`}>

@@ -1,18 +1,19 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import SudokuBoard from './components/SudokuBoard';
 import { SidebarLeft, SidebarRight } from './components/Sidebars';
-import VictoryModal from './components/VictoryModal';
 import PlayButton from './components/PlayButton';
 import { CafecitoAction, LeaderboardAction, InstructionsAction } from './components/TopMenu';
-import LeaderboardModal from './components/LeaderboardModal';
-import InstructionsModal from './components/InstructionsModal';
-import SupportModal from './components/SupportModal';
 import Numpad from './components/Numpad';
 import useGameState from './hooks/useGameState';
 import useHint from './hooks/useHint';
 import { SudokuGridIcon, HexaGridIcon } from './components/icons';
+
+const VictoryModal = lazy(() => import('./components/VictoryModal'));
+const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
+const InstructionsModal = lazy(() => import('./components/InstructionsModal'));
+const SupportModal = lazy(() => import('./components/SupportModal'));
 
 import './styles/variables.css';
 import './styles/animations.css';
@@ -191,18 +192,20 @@ function GameScreen({
       />
 
 
-      <VictoryModal
-        isVisible={isComplete || isGameOver}
-        isGameOver={isGameOver}
-        elapsedTime={elapsedTime}
-        errorCount={errorCount}
-        maxErrors={maxErrors}
-        boardSize={boardSize}
-        difficulty={difficulty}
-        onNewGame={onNewGame}
-        onBack={onBack}
-        onRevive={onRevive}
-      />
+      <Suspense fallback={null}>
+        <VictoryModal
+          isVisible={isComplete || isGameOver}
+          isGameOver={isGameOver}
+          elapsedTime={elapsedTime}
+          errorCount={errorCount}
+          maxErrors={maxErrors}
+          boardSize={boardSize}
+          difficulty={difficulty}
+          onNewGame={onNewGame}
+          onBack={onBack}
+          onRevive={onRevive}
+        />
+      </Suspense>
 
       <Numpad
         boardSize={boardSize}
@@ -365,21 +368,23 @@ export default function App() {
         <span className="footer-right">React · Vite</span>
       </footer>
 
-      <LeaderboardModal
-        isVisible={isLeaderboardOpen}
-        onClose={() => setIsLeaderboardOpen(false)}
-      />
+      <Suspense fallback={null}>
+        <LeaderboardModal
+          isVisible={isLeaderboardOpen}
+          onClose={() => setIsLeaderboardOpen(false)}
+        />
 
-      <InstructionsModal
-        isVisible={isInstructionsOpen}
-        onClose={() => setIsInstructionsOpen(false)}
-      />
+        <InstructionsModal
+          isVisible={isInstructionsOpen}
+          onClose={() => setIsInstructionsOpen(false)}
+        />
 
-      <SupportModal
-        isVisible={isSupportOpen}
-        onClose={() => setIsSupportOpen(false)}
-        cafecitoUrl="https://cafecito.app/dani5071"
-      />
+        <SupportModal
+          isVisible={isSupportOpen}
+          onClose={() => setIsSupportOpen(false)}
+          cafecitoUrl="https://cafecito.app/dani5071"
+        />
+      </Suspense>
     </div>
   );
 }
