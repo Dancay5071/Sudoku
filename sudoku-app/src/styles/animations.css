@@ -519,6 +519,22 @@
   box-shadow: var(--shadow-sm);
 }
 
+.header-action--comments {
+  background: #fef6c7;
+  color: var(--text-primary);
+  border-color: rgba(180, 150, 60, 0.55);
+  border-radius: 4px 10px 4px 8px / 8px 4px 10px 4px;
+  box-shadow: var(--shadow-xs);
+  transform: rotate(-1.5deg);
+}
+
+.header-action--comments:hover {
+  background: #fdf0b3;
+  border-color: rgba(160, 130, 45, 0.8);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(0deg) translateY(-2px);
+}
+
 @keyframes header-cafecito-pulse {
   0%,
   100% {

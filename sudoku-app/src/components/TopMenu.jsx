@@ -1,6 +1,6 @@
 import React from 'react';
 import { CafecitoIcon, LeaderboardIcon, InfoIcon } from './icons';
-import { Brush, MessageSquare } from 'lucide-react';
+import { Brush, StickyNote } from 'lucide-react';
 import { motion } from 'framer-motion';
 import '../styles/animations.css';
 
@@ -65,17 +65,17 @@ export function CommentsAction({ onClick, isPlaying = false }) {
   return (
     <motion.button
       onClick={onClick}
-      className="header-action header-action--instructions"
-      title="Notas del Cuaderno (Comentarios)"
-      aria-label="Abrir comentarios"
+      className="header-action header-action--comments"
+      title="Muro de notas del cuaderno"
+      aria-label="Abrir muro de comentarios"
       animate={{ opacity: isPlaying ? 0.4 : 1, x: 0, y: 0 }}
       whileHover={{ opacity: 1, scale: 1.04 }}
       whileTap={{ scale: 0.96 }}
       initial={{ opacity: 0, y: -16 }}
       transition={{ duration: 0.4, delay: 0.28 }}
     >
-      <MessageSquare size={14} aria-hidden="true" />
-      <span className="header-action__label">Comentarios</span>
+      <StickyNote size={14} aria-hidden="true" />
+      <span className="header-action__label">Muro</span>
     </motion.button>
   );
 }
