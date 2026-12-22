@@ -10,7 +10,7 @@ import Numpad from './components/Numpad';
 import useGameState from './hooks/useGameState';
 import useHint from './hooks/useHint';
 import { SudokuGridIcon, HexaGridIcon } from './components/icons';
-import { Paperclip, NotebookDoodles } from './components/PaperDecorations';
+import { Paperclip, NotebookDoodles, LogoSantaHat } from './components/PaperDecorations';
 
 const VictoryModal = lazy(() => import('./components/VictoryModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
@@ -319,7 +319,10 @@ export default function App() {
         <div className="app-header__center">
           <div className="app-logo">
             <SudokuGridIcon size={20} className="app-logo-icon" aria-hidden="true" />
-            <h1 className="app-title">Sudoku</h1>
+            <h1 className="app-title">
+              Sudoku
+              <LogoSantaHat />
+            </h1>
           </div>
   
         </div>

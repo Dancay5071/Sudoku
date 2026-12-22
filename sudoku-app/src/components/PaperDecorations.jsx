@@ -167,3 +167,42 @@ export function NotebookDoodles() {
     </div>
   );
 }
+
+export function LogoSantaHat() {
+  return (
+    <svg
+      className="logo-santa-hat"
+      viewBox="0 0 36 30"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Red hat body */}
+      <path
+        d="M6 21 C7 10, 17 4, 27 9 C24 12, 23 16, 24 21 Z"
+        fill="#d64545"
+        stroke="#1f1e1c"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Fluffy white trim */}
+      <path
+        d="M4 21 C9 19, 19 19, 25 21 C26 23, 25 25, 22 25 C16 24, 9 24, 5 25 C3 25, 3 22, 4 21 Z"
+        fill="#ffffff"
+        stroke="#1f1e1c"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Pom-pom */}
+      <circle
+        cx="29"
+        cy="11"
+        r="3.2"
+        fill="#ffffff"
+        stroke="#1f1e1c"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}
