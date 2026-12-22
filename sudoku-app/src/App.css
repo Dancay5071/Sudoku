@@ -57,6 +57,12 @@
   }
 }
 
+/* Hand-drawn pencil cursor on blank paper & active drawing canvas */
+body,
+.drawing-canvas--active {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 23 L5.5 16.5 L18.5 3.5 C19.5 2.5 21 2.5 22 3.5 L22.5 4 C23.5 5 23.5 6.5 22.5 7.5 L9.5 20.5 Z' fill='%23f6d365' stroke='%231f1e1c' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M16.5 5.5 L20.5 9.5' stroke='%231f1e1c' stroke-width='1.4'/%3E%3Cpath d='M18.5 3.5 L22 3.5 L22.5 4 L22.5 7.5 L20.5 9.5 L16.5 5.5 Z' fill='%23f4a6b8' stroke='%231f1e1c' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M3 23 L5.5 16.5 L9.5 20.5 Z' fill='%23f3dec0' stroke='%231f1e1c' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M3 23 L4.3 19.7 L6.3 21.7 Z' fill='%231f1e1c'/%3E%3C/svg%3E") 2 23, crosshair;
+}
+
 .drawing-canvas {
   position: fixed;
   inset: 0;
@@ -66,7 +72,6 @@
 
 .drawing-canvas--active {
   pointer-events: auto;
-  cursor: crosshair;
   touch-action: none;
 }
 

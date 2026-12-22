@@ -279,7 +279,11 @@ export default function App() {
   return (
     <div className="app-container">
       <NotebookDoodles />
-      <DrawingCanvas isDrawMode={isDrawMode} onExitDrawMode={() => setIsDrawMode(false)} />
+      <DrawingCanvas
+        isDrawMode={isDrawMode}
+        onEnterDrawMode={() => setIsDrawMode(true)}
+        onExitDrawMode={() => setIsDrawMode(false)}
+      />
       {/* SVG filters for subtle animated hand-drawn line wobble */}
       <svg
         width="0"

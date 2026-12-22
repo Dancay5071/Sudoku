@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { Undo2, Trash2, Check } from 'lucide-react';
+import { Undo2, Trash2, Check, Brush } from 'lucide-react';
 
 const INK_COLORS = [
   { id: 'blue', label: 'Azul birome', hex: '#2b4c7e' },
@@ -9,10 +9,14 @@ const INK_COLORS = [
   { id: 'ochre', label: 'Ocre', hex: '#d4a017' },
 ];
 
-export default function DrawingCanvas({ isDrawMode, onExitDrawMode }) {
+const NON_DRAWABLE_SELECTOR =
+  'button, a, input, textarea, select, label, .sudoku-board, .setup-card, .modal-card, .game-sidebar, .numpad-container, .drawing-toolbar, .app-header';
+
+export default function DrawingCanvas({ isDrawMode, onEnterDrawMode, onExitDrawMode }) {
   const canvasRef = useRef(null);
   const strokesRef = useRef([]);
   const activeStrokeRef = useRef(null);
+  const activePointerIdRef = useRef(null);
 
   const [activeColor, setActiveColor] = useState(INK_COLORS[0].hex);
   const [strokeCount, setStrokeCount] = useState(0);
@@ -74,6 +78,50 @@ export default function DrawingCanvas({ isDrawMode, onExitDrawMode }) {
     return () => window.removeEventListener('resize', resizeCanvas);
   }, [redrawAll]);
 
+  // Allow freehand drawing directly on blank paper without toggling Draw Mode
+  useEffect(() => {
+    if (isDrawMode) return undefined;
+
+    const onWindowPointerDown = (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target instanceof Element && e.target.closest(NON_DRAWABLE_SELECTOR)) return;
+
+      activePointerIdRef.current = e.pointerId;
+      activeStrokeRef.current = {
+        color: activeColor,
+        points: [{ x: e.clientX, y: e.clientY }],
+      };
+      redrawAll();
+    };
+
+    const onWindowPointerMove = (e) => {
+      if (!activeStrokeRef.current || e.pointerId !== activePointerIdRef.current) return;
+      activeStrokeRef.current.points.push({ x: e.clientX, y: e.clientY });
+      redrawAll();
+    };
+
+    const onWindowPointerUp = (e) => {
+      if (!activeStrokeRef.current || e.pointerId !== activePointerIdRef.current) return;
+      strokesRef.current.push(activeStrokeRef.current);
+      activeStrokeRef.current = null;
+      activePointerIdRef.current = null;
+      setStrokeCount(strokesRef.current.length);
+      redrawAll();
+    };
+
+    window.addEventListener('pointerdown', onWindowPointerDown);
+    window.addEventListener('pointermove', onWindowPointerMove);
+    window.addEventListener('pointerup', onWindowPointerUp);
+    window.addEventListener('pointercancel', onWindowPointerUp);
+
+    return () => {
+      window.removeEventListener('pointerdown', onWindowPointerDown);
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', onWindowPointerUp);
+      window.removeEventListener('pointercancel', onWindowPointerUp);
+    };
+  }, [isDrawMode, activeColor, redrawAll]);
+
   const handlePointerDown = (e) => {
     if (!isDrawMode) return;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -124,7 +172,7 @@ export default function DrawingCanvas({ isDrawMode, onExitDrawMode }) {
         aria-hidden={!isDrawMode}
       />
 
-      {isDrawMode && (
+      {isDrawMode ? (
         <div className="drawing-toolbar" role="toolbar" aria-label="Herramientas de dibujo">
           <div className="drawing-colors">
             {INK_COLORS.map((c) => (
@@ -174,6 +222,38 @@ export default function DrawingCanvas({ isDrawMode, onExitDrawMode }) {
             <span>Listo</span>
           </button>
         </div>
+      ) : (
+        strokeCount > 0 && (
+          <div className="drawing-toolbar drawing-toolbar--mini" role="toolbar" aria-label="Acciones rápidas de dibujo">
+            <button
+              type="button"
+              className="drawing-tool-btn"
+              onClick={onEnterDrawMode}
+              title="Elegir color / dibujar sobre el tablero"
+              aria-label="Elegir color"
+            >
+              <Brush size={15} />
+            </button>
+            <button
+              type="button"
+              className="drawing-tool-btn"
+              onClick={handleUndo}
+              title="Deshacer trazo"
+              aria-label="Deshacer trazo"
+            >
+              <Undo2 size={15} />
+            </button>
+            <button
+              type="button"
+              className="drawing-tool-btn"
+              onClick={handleClear}
+              title="Borrar dibujos"
+              aria-label="Borrar dibujos"
+            >
+              <Trash2 size={15} />
+            </button>
+          </div>
+        )
       )}
     </>
   );
