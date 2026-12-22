@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SudokuBoard from './components/SudokuBoard';
 import { SidebarLeft, SidebarRight } from './components/Sidebars';
 import PlayButton from './components/PlayButton';
-import { CafecitoAction, LeaderboardAction, InstructionsAction, DrawAction } from './components/TopMenu';
+import { CafecitoAction, LeaderboardAction, InstructionsAction, DrawAction, CommentsAction } from './components/TopMenu';
 import DrawingCanvas from './components/DrawingCanvas';
 import Numpad from './components/Numpad';
 import useGameState from './hooks/useGameState';
@@ -16,6 +16,7 @@ const VictoryModal = lazy(() => import('./components/VictoryModal'));
 const LeaderboardModal = lazy(() => import('./components/LeaderboardModal'));
 const InstructionsModal = lazy(() => import('./components/InstructionsModal'));
 const SupportModal = lazy(() => import('./components/SupportModal'));
+const CommentsModal = lazy(() => import('./components/CommentsModal'));
 
 import './styles/variables.css';
 import './styles/animations.css';
@@ -228,6 +229,7 @@ export default function App() {
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   const [isInstructionsOpen, setIsInstructionsOpen] = useState(false);
   const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const [isCommentsOpen, setIsCommentsOpen] = useState(false);
   const [isDrawMode, setIsDrawMode] = useState(false);
   const {
     boardSize, setBoardSize,
@@ -311,6 +313,7 @@ export default function App() {
         <div className="header-actions-left" style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', justifySelf: 'flex-start' }}>
           <InstructionsAction onClick={() => setIsInstructionsOpen(true)} isPlaying={isPlaying} />
           <LeaderboardAction onClick={() => setIsLeaderboardOpen(true)} isPlaying={isPlaying} />
+          <CommentsAction onClick={() => setIsCommentsOpen(true)} isPlaying={isPlaying} />
         </div>
 
         <div className="app-header__center">
@@ -394,6 +397,11 @@ export default function App() {
           isVisible={isSupportOpen}
           onClose={() => setIsSupportOpen(false)}
           cafecitoUrl="https://cafecito.app/dani5071"
+        />
+
+        <CommentsModal
+          isVisible={isCommentsOpen}
+          onClose={() => setIsCommentsOpen(false)}
         />
       </Suspense>
     </div>

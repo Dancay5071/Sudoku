@@ -1,6 +1,6 @@
 import React from 'react';
 import { CafecitoIcon, LeaderboardIcon, InfoIcon } from './icons';
-import { Brush } from 'lucide-react';
+import { Brush, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
 import '../styles/animations.css';
 
@@ -57,6 +57,25 @@ export function DrawAction({ onClick, isActive = false }) {
     >
       <Brush size={14} aria-hidden="true" />
       <span className="header-action__label">Dibujar</span>
+    </motion.button>
+  );
+}
+
+export function CommentsAction({ onClick, isPlaying = false }) {
+  return (
+    <motion.button
+      onClick={onClick}
+      className="header-action header-action--instructions"
+      title="Notas del Cuaderno (Comentarios)"
+      aria-label="Abrir comentarios"
+      animate={{ opacity: isPlaying ? 0.4 : 1, x: 0, y: 0 }}
+      whileHover={{ opacity: 1, scale: 1.04 }}
+      whileTap={{ scale: 0.96 }}
+      initial={{ opacity: 0, y: -16 }}
+      transition={{ duration: 0.4, delay: 0.28 }}
+    >
+      <MessageSquare size={14} aria-hidden="true" />
+      <span className="header-action__label">Comentarios</span>
     </motion.button>
   );
 }
