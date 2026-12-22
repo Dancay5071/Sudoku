@@ -286,7 +286,7 @@ export default function App() {
         onEnterDrawMode={() => setIsDrawMode(true)}
         onExitDrawMode={() => setIsDrawMode(false)}
       />
-      {/* SVG filters for subtle animated hand-drawn line wobble */}
+      
       <svg
         width="0"
         height="0"
@@ -321,7 +321,7 @@ export default function App() {
             <SudokuGridIcon size={20} className="app-logo-icon" aria-hidden="true" />
             <h1 className="app-title">Sudoku</h1>
           </div>
-          <p className="app-tagline">Una experiencia limpia, moderna y relajante.</p>
+  
         </div>
 
         <div className="header-actions-right" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifySelf: 'flex-end' }}>
@@ -378,7 +378,7 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        <span className="footer-left">© 2026 Daniela Cabrera</span>
+        <span className="footer-left">© Daniela Cabrera</span>
         <span className="footer-right">React · Vite</span>
       </footer>
 
