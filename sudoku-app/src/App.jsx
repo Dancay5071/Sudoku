@@ -310,7 +310,7 @@ export default function App() {
       </svg>
 
       <header className="app-header">
-        <div className="header-actions-left" style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', justifySelf: 'flex-start' }}>
+        <div className="header-actions-left" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifySelf: 'flex-start' }}>
           <InstructionsAction onClick={() => setIsInstructionsOpen(true)} isPlaying={isPlaying} />
           <LeaderboardAction onClick={() => setIsLeaderboardOpen(true)} isPlaying={isPlaying} />
           <CommentsAction onClick={() => setIsCommentsOpen(true)} isPlaying={isPlaying} />
@@ -324,7 +324,7 @@ export default function App() {
           <p className="app-tagline">Una experiencia limpia, moderna y relajante.</p>
         </div>
 
-        <div className="header-actions-right" style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', justifySelf: 'flex-end' }}>
+        <div className="header-actions-right" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifySelf: 'flex-end' }}>
           <DrawAction onClick={() => setIsDrawMode(v => !v)} isActive={isDrawMode} />
           <CafecitoAction onClick={() => setIsSupportOpen(true)} isPlaying={isPlaying} />
         </div>
