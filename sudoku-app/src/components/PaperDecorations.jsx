@@ -96,6 +96,74 @@ export function NotebookDoodles() {
           strokeLinejoin="round"
         />
       </svg>
+
+      {/* Mid-left hand-drawn Christmas tree, gift & snowflakes doodle */}
+      <svg className="doodle doodle--xmas" viewBox="0 0 130 155" fill="none">
+        {/* Star on top */}
+        <path
+          d="M58 10 L61 19 L70 19 L63 24 L65 33 L58 28 L51 33 L53 24 L46 19 L55 19 Z"
+          stroke="#d4a017"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Hand-drawn sketchy tree tiers */}
+        <path
+          d="M58 31 C50 45, 42 54, 34 62 C44 61, 52 60, 56 61 C44 74, 32 85, 22 94 C36 93, 46 92, 52 93 C38 106, 26 116, 16 124 C42 123, 74 123, 100 124 C89 115, 78 104, 66 93 C74 92, 83 93, 93 94 C83 84, 72 73, 61 61 C67 60, 74 61, 82 62 C73 53, 65 43, 58 31 Z"
+          stroke="#4f7758"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Garland scribble */}
+        <path
+          d="M41 56 Q58 65 74 55 M31 86 Q58 97 84 85 M24 114 Q58 125 90 113"
+          stroke="#e07a5f"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeDasharray="4 4"
+        />
+        {/* Ornaments */}
+        <circle cx="52" cy="48" r="2.6" stroke="#c23b3b" strokeWidth="2" />
+        <circle cx="67" cy="75" r="2.8" stroke="#2b4c7e" strokeWidth="2" />
+        <circle cx="44" cy="102" r="2.8" stroke="#d4a017" strokeWidth="2" />
+        <circle cx="72" cy="106" r="2.6" stroke="#c23b3b" strokeWidth="2" />
+        {/* Trunk */}
+        <path
+          d="M52 124 L52 140 L64 140 L64 124"
+          stroke="#7a5c43"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Little gift box at the base */}
+        <path
+          d="M78 128 L98 127 L99 142 L79 143 Z"
+          stroke="#c23b3b"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M88 127 L89 142 M78 135 L98 134 M88 127 C84 121, 80 123, 85 127 M88 127 C92 121, 96 123, 91 127"
+          stroke="#d4a017"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        {/* Hand-drawn snowflakes */}
+        <path
+          d="M22 36 L22 48 M17 39 L27 45 M27 39 L17 45"
+          stroke="#2b4c7e"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M104 44 L104 54 M100 46.5 L108 51.5 M108 46.5 L100 51.5"
+          stroke="#2b4c7e"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+      </svg>
     </div>
   );
 }
